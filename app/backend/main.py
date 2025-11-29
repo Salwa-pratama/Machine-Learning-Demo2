@@ -5,15 +5,15 @@ from Controllers.controller_naive import naive_route
 from Controllers.controller_id3 import id3_route
 
 app = Flask(__name__)
-CORS(app)   # penting untuk Next.js
+CORS(app)
 
 @app.route("/")
 def home():
-    return {"message": "Backend Flask Connected!"}
+    return {"message": "Wine ML API Connected!"}
 
-# Register
-app.register_blueprint(naive_route, url_prefix="/naive")
-app.register_blueprint(id3_route, url_prefix="/id3")
+app.register_blueprint(naive_route, url_prefix="/api")
+
+app.register_blueprint(id3_route, url_prefix="/api")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
